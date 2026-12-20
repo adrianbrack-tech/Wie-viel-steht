@@ -1,0 +1,1113 @@
+{
+ "Ts": 1797774202,
+ "Stages": [
+  {
+   "Sid": "25545",
+   "Snm": "Premier League",
+   "Scd": "premier-league",
+   "Cnm": "England",
+   "CnmT": "england",
+   "Csnm": "England",
+   "Ccd": "england",
+   "CompId": "65",
+   "CompN": "Premier League",
+   "CompUrlName": "premier-league",
+   "CompD": "England",
+   "CompST": "England",
+   "Scu": 0,
+   "badgeUrl": "premier-league-2024.png",
+   "firstColor": "3F1152",
+   "Feed": {
+    "Id": "cp:65",
+    "Items": [
+     "cp:65-a:4496184",
+     "cp:65-a:1797772470849",
+     "cp:65-a:4494747",
+     "cp:65-a:4496376",
+     "cp:65-a:4496371"
+    ]
+   },
+   "Events": [
+    {
+     "Eid": "1793725",
+     "Pids": {
+      "112": "SBTE_2_1028072800",
+      "8": "1793725"
+     },
+     "Media": {
+      "112": [
+       {
+        "eventId": "NOW",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "now-take-2.png",
+        "allowedCountries": [
+         "IE"
+        ]
+       },
+       {
+        "eventId": "TNT",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "TNT Sports 1",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "tnt-sports.png",
+        "allowedCountries": [
+         "IE",
+         "GB"
+        ]
+       },
+       {
+        "eventId": "FuboTV",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "fubo.png",
+        "allowedCountries": [
+         "US",
+         "CA"
+        ]
+       },
+       {
+        "eventId": "DAZN",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "dazn.png",
+        "allowedCountries": [
+         "CA"
+        ]
+       },
+       {
+        "eventId": "HBO Max",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "tnt-hbo-max.png",
+        "allowedCountries": [
+         "MX"
+        ]
+       }
+      ]
+     },
+     "Inc-f": {
+      "1": [
+       {
+        "IT": 45,
+        "Nm": 1,
+        "NoP": false
+       }
+      ],
+      "2": [
+       {
+        "IT": 1038,
+        "Nm": 2,
+        "Sc": [
+         1,
+         4
+        ]
+       }
+      ]
+     },
+     "Tr1": "1",
+     "Tr2": "4",
+     "Trh1": "1",
+     "Trh2": "1",
+     "Tr1OR": "1",
+     "Tr2OR": "4",
+     "T1": [
+      {
+       "ID": "2865",
+       "Nm": "Brentford",
+       "Img": "enet/9937.png",
+       "NewsTag": "/team/brentford-2021020913320920836-136/",
+       "Abr": "BRE",
+       "Fc": "e30613",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "2986",
+       "Nm": "Newcastle United",
+       "Img": "teambadge/newcastle-united-2026.png",
+       "NewsTag": "/team/newcastle-united-2021020913320920836-103/",
+       "Abr": "NEW",
+       "Fc": "241F20",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "16",
+     "Ewt": 2,
+     "Et": 1,
+     "Esd": 20261219123000,
+     "EO": 908051325,
+     "EOX": 908051325,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1793719",
+     "Pids": {
+      "112": "SBTE_2_1028072853",
+      "8": "1793719"
+     },
+     "Media": {
+      "112": [
+       {
+        "eventId": "FuboTV",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "fubo.png",
+        "allowedCountries": [
+         "US",
+         "CA"
+        ]
+       },
+       {
+        "eventId": "DAZN",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "dazn.png",
+        "allowedCountries": [
+         "CA"
+        ]
+       },
+       {
+        "eventId": "FOX",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "FOX One",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "Peacock",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "US",
+         "US"
+        ]
+       }
+      ]
+     },
+     "Tr1": "1",
+     "Tr2": "1",
+     "Trh1": "1",
+     "Trh2": "0",
+     "Tr1OR": "1",
+     "Tr2OR": "1",
+     "T1": [
+      {
+       "ID": "3928",
+       "Nm": "AFC Bournemouth",
+       "Img": "enet/8678.png",
+       "NewsTag": "/team/bournemouth-2021020913320920836-123/",
+       "Abr": "BOU",
+       "Fc": "DA291C",
+       "Sc": "000000"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "3039",
+       "Nm": "Coventry City",
+       "Img": "enet/8669.png",
+       "NewsTag": "/team/coventry-2022062716001253418-105/",
+       "Abr": "COV",
+       "Fc": "059DD9",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "16",
+     "Ewt": 0,
+     "Et": 1,
+     "Esd": 20261219150000,
+     "EO": 874496893,
+     "EOX": 874496893,
+     "Spid": 1,
+     "Pid": 8,
+     "Games": {
+      "p6": [
+       {
+        "id": "681334bd5a041059deb5b7ae",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "NG"
+        ]
+       }
+      ],
+      "ls6": [
+       {
+        "id": "679a5dc64c58a24929681a30",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "GB",
+         "IE"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "Eid": "1793724",
+     "Pids": {
+      "112": "SBTE_2_1028072747",
+      "8": "1793724"
+     },
+     "Media": {
+      "112": [
+       {
+        "eventId": "FuboTV",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "fubo.png",
+        "allowedCountries": [
+         "US",
+         "CA"
+        ]
+       },
+       {
+        "eventId": "DAZN",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "dazn.png",
+        "allowedCountries": [
+         "CA"
+        ]
+       },
+       {
+        "eventId": "HBO Max",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "tnt-hbo-max.png",
+        "allowedCountries": [
+         "MX"
+        ]
+       }
+      ]
+     },
+     "Inc-f": {
+      "1": [
+       {
+        "IT": 44,
+        "Nm": 2,
+        "NoP": false
+       }
+      ]
+     },
+     "Tr1": "3",
+     "Tr2": "0",
+     "Trh1": "0",
+     "Trh2": "0",
+     "Tr1OR": "3",
+     "Tr2OR": "0",
+     "T1": [
+      {
+       "ID": "3143",
+       "Nm": "Leeds United",
+       "Img": "enet/8463.png",
+       "NewsTag": "/team/leeds-2021020913320920836-83/",
+       "Abr": "LEE",
+       "Fc": "FDFDFD",
+       "Sc": "FFCD00"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "2872",
+       "Nm": "Fulham",
+       "Img": "enet/9879.png",
+       "NewsTag": "/team/fulham-2021020913320920836-98/",
+       "Abr": "FUL",
+       "Fc": "000000",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "16",
+     "Ewt": 1,
+     "Et": 1,
+     "Esd": 20261219150000,
+     "EO": 908051325,
+     "EOX": 908051325,
+     "Spid": 1,
+     "Pid": 8,
+     "Games": {
+      "p6": [
+       {
+        "id": "681334bd5a041059deb5b7ae",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "NG"
+        ]
+       }
+      ],
+      "ls6": [
+       {
+        "id": "679a5dc64c58a24929681a30",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "GB",
+         "IE"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "Eid": "1793730",
+     "Pids": {
+      "112": "SBTE_2_1028072748",
+      "8": "1793730"
+     },
+     "Media": {
+      "112": [
+       {
+        "eventId": "NOW",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "now-take-2.png",
+        "allowedCountries": [
+         "IE"
+        ]
+       },
+       {
+        "eventId": "TNT",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "FuboTV",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "fubo.png",
+        "allowedCountries": [
+         "US",
+         "CA"
+        ]
+       },
+       {
+        "eventId": "DAZN",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "dazn.png",
+        "allowedCountries": [
+         "CA"
+        ]
+       },
+       {
+        "eventId": "HBO Max",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "tnt-hbo-max.png",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "Peacock",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "US",
+         "US"
+        ]
+       },
+       {
+        "eventId": "Premier Sports 1",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "premier-sports.png",
+        "allowedCountries": [
+         "IE"
+        ]
+       }
+      ]
+     },
+     "Tr1": "2",
+     "Tr2": "1",
+     "Trh1": "1",
+     "Trh2": "0",
+     "Tr1OR": "2",
+     "Tr2OR": "1",
+     "T1": [
+      {
+       "ID": "12633",
+       "Nm": "Manchester City",
+       "Img": "enet/8456.png",
+       "NewsTag": "/team/manchester-city-2021020913320920836-104/",
+       "Abr": "MCI",
+       "Fc": "6CABDD",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "2871",
+       "Nm": "Hull City",
+       "Img": "enet/8667.png",
+       "NewsTag": "/team/hull-2022062716001253418-116/",
+       "Abr": "HUL",
+       "Fc": "F18A01",
+       "Sc": "000000"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "16",
+     "Ewt": 1,
+     "Et": 1,
+     "Esd": 20261219150000,
+     "EO": 908051325,
+     "EOX": 908051325,
+     "Spid": 1,
+     "Pid": 8,
+     "Games": {
+      "p6": [
+       {
+        "id": "681334bd5a041059deb5b7ae",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "NG"
+        ]
+       }
+      ],
+      "ls6": [
+       {
+        "id": "679a5dc64c58a24929681a30",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "GB",
+         "IE"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "Eid": "1793726",
+     "Pids": {
+      "112": "SBTE_2_1028072746",
+      "8": "1793726"
+     },
+     "Media": {
+      "112": [
+       {
+        "eventId": "NOW",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "now-take-2.png",
+        "allowedCountries": [
+         "IE"
+        ]
+       },
+       {
+        "eventId": "FuboTV",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "fubo.png",
+        "allowedCountries": [
+         "US",
+         "CA"
+        ]
+       },
+       {
+        "eventId": "DAZN",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "dazn.png",
+        "allowedCountries": [
+         "CA"
+        ]
+       },
+       {
+        "eventId": "FOX One",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "FOX+",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "MX"
+        ]
+       },
+       {
+        "eventId": "Sky Sports Premier League",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "thumbnail": "skysports.png",
+        "allowedCountries": [
+         "IE",
+         "GB"
+        ]
+       },
+       {
+        "eventId": "WNBC",
+        "provider": "ABELSON",
+        "type": "TV_CHANNEL",
+        "allowedCountries": [
+         "US",
+         "US"
+        ]
+       }
+      ]
+     },
+     "Tr1": "2",
+     "Tr2": "1",
+     "Trh1": "1",
+     "Trh2": "0",
+     "Tr1OR": "2",
+     "Tr2OR": "1",
+     "T1": [
+      {
+       "ID": "3340",
+       "Nm": "Liverpool",
+       "Img": "teambadge/liverpool-2024.png",
+       "NewsTag": "/team/liverpool-2021020913320920836-92/",
+       "Abr": "LIV",
+       "Fc": "C8102E",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "3339",
+       "Nm": "Tottenham Hotspur",
+       "Img": "teambadge/tottenham-hotspur-2024.png",
+       "NewsTag": "/team/tottenham-2021020913320920836-89/",
+       "Abr": "TOT",
+       "Fc": "132257",
+       "Sc": "FDFDFD"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "16",
+     "Ewt": 1,
+     "Et": 1,
+     "Esd": 20261219173000,
+     "EO": 908051325,
+     "EOX": 908051325,
+     "Spid": 1,
+     "Pid": 8,
+     "Games": {
+      "p6": [
+       {
+        "id": "681334bd5a041059deb5b7ae",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "NG"
+        ]
+       }
+      ],
+      "ls6": [
+       {
+        "id": "679a5dc64c58a24929681a30",
+        "status": "INACTIVE",
+        "allowedCountries": [
+         "GB",
+         "IE"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "Games": {
+    "p6": [
+     {
+      "id": "681334bd5a041059deb5b7ae",
+      "status": "INACTIVE",
+      "allowedCountries": [
+       "NG"
+      ]
+     }
+    ],
+    "ls6": [
+     {
+      "id": "679a5dc64c58a24929681a30",
+      "status": "INACTIVE",
+      "allowedCountries": [
+       "GB",
+       "IE"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "Sid": "25566",
+   "Snm": "Super League",
+   "Scd": "super-league",
+   "Cnm": "Switzerland",
+   "CnmT": "switzerland",
+   "Csnm": "Switzerland",
+   "Ccd": "switzerland",
+   "CompId": "101",
+   "CompN": "Super League",
+   "CompUrlName": "super-league",
+   "CompD": "Switzerland",
+   "CompST": "Switzerland",
+   "Scu": 0,
+   "badgeUrl": "2023-switzerland-super-league.png",
+   "firstColor": "005BBB",
+   "Feed": {
+    "Id": "cp:101",
+    "Items": [
+     "cp:101-a:4465426",
+     "cp:101-a:4460999",
+     "cp:101-a:4449942",
+     "cp:101-a:4379079",
+     "cp:101-a:4362006"
+    ]
+   },
+   "Events": [
+    {
+     "Eid": "1795676",
+     "Pids": {
+      "112": "SBTE_2_1030196445",
+      "8": "1795676"
+     },
+     "Tr1": "3",
+     "Tr2": "2",
+     "Trh1": "1",
+     "Trh2": "2",
+     "Tr1OR": "3",
+     "Tr2OR": "2",
+     "T1": [
+      {
+       "ID": "4409",
+       "Nm": "Grasshopper",
+       "Img": "enet/9956.png",
+       "Abr": "GRA",
+       "Fc": "0563fe",
+       "Sc": "ffffff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "2792",
+       "Nm": "Luzern",
+       "Img": "enet/10199.png",
+       "Abr": "LUZ",
+       "Fc": "0044c2",
+       "Sc": "ffffff"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "18",
+     "Ewt": 1,
+     "Et": 1,
+     "Esd": 20261219170000,
+     "EO": 807322493,
+     "EOX": 807322493,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1795674",
+     "Pids": {
+      "112": "SBTE_2_1030196452",
+      "8": "1795674"
+     },
+     "Inc-f": {
+      "2": [
+       {
+        "IT": 135,
+        "Nm": 2
+       },
+       {
+        "IT": 45,
+        "Nm": 2,
+        "NoP": false
+       }
+      ]
+     },
+     "Tr1": "2",
+     "Tr2": "2",
+     "Trh1": "1",
+     "Trh2": "1",
+     "Tr1OR": "2",
+     "Tr2OR": "2",
+     "T1": [
+      {
+       "ID": "5057",
+       "Nm": "Lausanne",
+       "Img": "enet/7730.png",
+       "Abr": "LAU",
+       "Fc": "ffffff",
+       "Sc": "004cff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "16",
+       "Nm": "St. Gallen",
+       "Img": "enet/10190.png",
+       "Abr": "FCS",
+       "Fc": "ffffff",
+       "Sc": "199400"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "Regular Season",
+     "Ewt": 0,
+     "Et": 1,
+     "Esd": 20261219170000,
+     "EO": 807322493,
+     "EOX": 807322493,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1795671",
+     "Pids": {
+      "112": "SBTE_2_1030196420",
+      "8": "1795671"
+     },
+     "Tr1": "1",
+     "Tr2": "0",
+     "Trh1": "1",
+     "Trh2": "0",
+     "Tr1OR": "1",
+     "Tr2OR": "0",
+     "T1": [
+      {
+       "ID": "14",
+       "Nm": "Basel",
+       "Img": "enet/9931.png",
+       "Abr": "BAS",
+       "Fc": "0015b8",
+       "Sc": "ffffff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "4425",
+       "Nm": "FC Zurich",
+       "Img": "enet/10243.png",
+       "NewsTag": "/team/fc-zuerich-2022062716001253418-481/",
+       "Abr": "FCZ",
+       "Fc": "ffffff",
+       "Sc": "0c4df8"
+      }
+     ],
+     "Eps": "Aband.",
+     "Esid": 17,
+     "Epr": 8,
+     "Ecov": 0,
+     "ErnInf": "18",
+     "Et": 1,
+     "Esd": 20261219193000,
+     "EO": 807322477,
+     "EOX": 807322477,
+     "Spid": 1,
+     "Pid": 8
+    }
+   ]
+  },
+  {
+   "Sid": "25854",
+   "Snm": "Super League",
+   "Scd": "super-league",
+   "Cnm": "Greece",
+   "CnmT": "greece",
+   "Csnm": "Greece",
+   "Ccd": "greece",
+   "CompId": "88",
+   "CompN": "Super League",
+   "CompUrlName": "super-league-26-27",
+   "CompD": "Greece",
+   "CompST": "Greece",
+   "Scu": 0,
+   "badgeUrl": "2023-greece-super-league.png",
+   "firstColor": "00498f",
+   "Feed": {
+    "Id": "cp:88",
+    "Items": [
+     "cp:88-a:1788360962551",
+     "cp:88-a:1785921538342",
+     "cp:88-a:1757694417543",
+     "cp:88-a:1756756569558",
+     "cp:88-a:1755936728152"
+    ]
+   },
+   "Events": [
+    {
+     "Eid": "1836641",
+     "Pids": {
+      "112": "SBTE_2_1028417588",
+      "8": "1836641"
+     },
+     "Tr1": "2",
+     "Tr2": "2",
+     "Trh1": "2",
+     "Trh2": "2",
+     "Tr1OR": "2",
+     "Tr2OR": "2",
+     "T1": [
+      {
+       "ID": "3311",
+       "Nm": "NFC Volos",
+       "Img": "enet/885256.png",
+       "Abr": "NFC",
+       "Fc": "0000ff",
+       "Sc": "ffffff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "4361",
+       "Nm": "Levadiakos",
+       "Img": "enet/4493.png",
+       "Abr": "LEV",
+       "Fc": "339900",
+       "Sc": "ffffff"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "Regular Season",
+     "Ewt": 0,
+     "Et": 1,
+     "Esd": 20261219150000,
+     "EO": 807273341,
+     "EOX": 807273341,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1836635",
+     "Pids": {
+      "112": "SBTE_2_1028417581",
+      "8": "1836635"
+     },
+     "Tr1": "1",
+     "Tr2": "2",
+     "Trh1": "0",
+     "Trh2": "1",
+     "Tr1OR": "1",
+     "Tr2OR": "2",
+     "T1": [
+      {
+       "ID": "3924",
+       "Nm": "Asteras Tripolis",
+       "Img": "enet/80654.png",
+       "Abr": "AST",
+       "Fc": "ffdd00",
+       "Sc": "0048ff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "4280",
+       "Nm": "PAOK FC",
+       "Img": "enet/8619.png",
+       "Abr": "PAO",
+       "Fc": "ffffff",
+       "Sc": "000000"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "Regular Season",
+     "Ewt": 2,
+     "Et": 1,
+     "Esd": 20261219173000,
+     "EO": 874382205,
+     "EOX": 874382205,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1836636",
+     "Pids": {
+      "112": "SBTE_2_1028417582",
+      "8": "1836636"
+     },
+     "Tr1": "2",
+     "Tr2": "1",
+     "Trh1": "0",
+     "Trh2": "1",
+     "Tr1OR": "2",
+     "Tr2OR": "1",
+     "T1": [
+      {
+       "ID": "190535",
+       "Nm": "Kifisia FC",
+       "Img": "teambadge/kifisia-2024.png",
+       "Abr": "KIF"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "3512",
+       "Nm": "Atromitos",
+       "Img": "enet/10187.png",
+       "Abr": "ATR",
+       "Fc": "3f55bc",
+       "Sc": "ffffff"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "15",
+     "Ewt": 1,
+     "Et": 1,
+     "Esd": 20261219180000,
+     "EO": 807273341,
+     "EOX": 807273341,
+     "Spid": 1,
+     "Pid": 8
+    }
+   ]
+  },
+  {
+   "Sid": "26144",
+   "Snm": "Premier League 2",
+   "Scd": "premier-league-2",
+   "Cnm": "England",
+   "CnmT": "england",
+   "Csnm": "England",
+   "Ccd": "england",
+   "Scu": 0,
+   "Events": [
+    {
+     "Eid": "1870925",
+     "Pids": {
+      "112": "SBTE_2_1028710137",
+      "8": "1870925"
+     },
+     "Tr1": "0",
+     "Tr2": "1",
+     "Trh1": "0",
+     "Trh2": "0",
+     "Tr1OR": "0",
+     "Tr2OR": "1",
+     "T1": [
+      {
+       "ID": "84140",
+       "Nm": "Liverpool U21",
+       "Img": "teambadge/liverpool-2024.png",
+       "Abr": "LIV(21)",
+       "Fc": "C8102E",
+       "Sc": "ffffff"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "84380",
+       "Nm": "Aston Villa U21",
+       "Img": "teambadge/aston-villa-2024.png",
+       "Abr": "AVL(21)",
+       "Fc": "670E36",
+       "Sc": "95BFE5"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "10",
+     "Ewt": 2,
+     "Et": 1,
+     "Esd": 20261219120000,
+     "EO": 807141757,
+     "EOX": 807141757,
+     "Spid": 1,
+     "Pid": 8
+    },
+    {
+     "Eid": "1870929",
+     "Pids": {
+      "112": "SBTE_2_1028710116",
+      "8": "1870929"
+     },
+     "Tr1": "2",
+     "Tr2": "2",
+     "Trh1": "1",
+     "Trh2": "1",
+     "Tr1OR": "2",
+     "Tr2OR": "2",
+     "T1": [
+      {
+       "ID": "407651",
+       "Nm": "Brentford Academy",
+       "Abr": "BRE"
+      }
+     ],
+     "T2": [
+      {
+       "ID": "180498",
+       "Nm": "Crystal Palace U21",
+       "Img": "enet/1267874.png",
+       "Abr": "CRY(21)",
+       "Fc": "1B458F",
+       "Sc": "FFFFFF"
+      }
+     ],
+     "Eps": "FT",
+     "Esid": 6,
+     "Epr": 2,
+     "Ecov": 0,
+     "ErnInf": "10",
+     "Ewt": 0,
+     "Et": 1,
+     "Esd": 20261219140000,
+     "EO": 806879613,
+     "EOX": 806879613,
+     "Spid": 1,
+     "Pid": 8
+    }
+   ]
+  }
+ ]
+}

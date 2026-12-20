@@ -1,0 +1,118 @@
+[
+ {
+  "Eid": "1913112",
+  "Pids": {
+   "112": "SBTE_2_1029674128",
+   "8": "1913112"
+  },
+  "Tr1": "4",
+  "Tr2": "2",
+  "Tr2ET": "0",
+  "Tr1ET": "2",
+  "Trh1": "0",
+  "Trh2": "2",
+  "Tr1OR": "2",
+  "Tr2OR": "2",
+  "T1": [
+   {
+    "ID": "7521",
+    "Nm": "CSKA 1948 Sofia",
+    "Img": "enet/944215.png",
+    "Abr": "C48",
+    "Fc": "d00e1e",
+    "Sc": "ffffff"
+   }
+  ],
+  "T2": [
+   {
+    "ID": "6764",
+    "Nm": "Botev Vratsa",
+    "Img": "enet/187880.png",
+    "Abr": "BVR",
+    "Fc": "00994f",
+    "Sc": "ffffff"
+   }
+  ],
+  "Eps": "AET",
+  "Esid": 11,
+  "Epr": 2,
+  "Ecov": 0,
+  "ErnInf": "1/8",
+  "Ewt": 1,
+  "Et": 1,
+  "Esd": 20261213130000,
+  "EO": 2417246253,
+  "EOX": 2417246253,
+  "Spid": 1,
+  "Pid": 8
+ },
+ {
+  "Eid": "1927467",
+  "Pids": {
+   "8": "1927467",
+   "112": "SBTE_2_1030173530"
+  },
+  "Media": {
+   "112": [
+    {
+     "eventId": "26l5g3uqoq7ngvy7prm7242z8",
+     "provider": "UNKNOWN_PROVIDER",
+     "type": "LIVE_STREAMING",
+     "allowedCountries": [
+      "GB",
+      "IE"
+     ]
+    }
+   ]
+  },
+  "Inc-f": {
+   "2": [
+    {
+     "IT": 45,
+     "Nm": 1,
+     "NoP": false
+    }
+   ]
+  },
+  "Tr1": "1",
+  "Tr2": "1",
+  "Trh1": "0",
+  "Trh2": "1",
+  "Tr1OR": "1",
+  "Tr2OR": "1",
+  "Trp1": "2",
+  "Trp2": "3",
+  "T1": [
+   {
+    "ID": "4717",
+    "Nm": "Colo Colo",
+    "Img": "enet/7815.png",
+    "Abr": "COL",
+    "Fc": "ffffff",
+    "Sc": "000000"
+   }
+  ],
+  "T2": [
+   {
+    "ID": "4743",
+    "Nm": "Universidad de Chile",
+    "Img": "enet/6310.png",
+    "Abr": "UNI",
+    "Fc": "0000ff",
+    "Sc": "ffffff"
+   }
+  ],
+  "Eps": "AP",
+  "Esid": 13,
+  "Epr": 2,
+  "Ecov": 0,
+  "ErnInf": "final",
+  "Ewt": 2,
+  "Et": 1,
+  "Esd": 20261213210000,
+  "EO": 2954232701,
+  "EOX": 2954232701,
+  "Spid": 1,
+  "Pid": 8
+ }
+]
