@@ -21,7 +21,8 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.ts',
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // Registered in src/lib/updates.ts (reloads safely after an update).
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'badge-96x96.png'],
       manifest: {
         id: '/',

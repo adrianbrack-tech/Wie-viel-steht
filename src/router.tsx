@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { AppShell } from './components/AppShell.tsx'
 import { MatchesPage } from './pages/MatchesPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { RouteError } from './components/RouteError.tsx'
 import { AppLoading } from './components/States.tsx'
 
 export const router = createBrowserRouter([
@@ -9,6 +10,7 @@ export const router = createBrowserRouter([
     path: '/',
     Component: AppShell,
     HydrateFallback: AppLoading,
+    ErrorBoundary: RouteError,
     children: [
       { index: true, element: <MatchesPage /> },
       { path: 'live', element: <MatchesPage liveOnly /> },
