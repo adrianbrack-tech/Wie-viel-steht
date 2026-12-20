@@ -1,10 +1,11 @@
-import { Bell, Check, Download, Monitor, Moon, Share, Sun, X } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Check, Download, Monitor, Moon, Share, Sun, X } from 'lucide-react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { LEAGUES } from '../../shared/leagues.ts'
 import { cn } from '../lib/cn.ts'
 import { isIOS, isStandalone, promptInstall, useCanInstall } from '../lib/install.ts'
 import { toggleLeague, updateSettings, useSettings, type GoalAlerts, type ThemePreference } from '../lib/settings.ts'
 import { LeagueLogo } from './Logo.tsx'
+import { PushSettings } from './PushSettings.tsx'
 import { Tabs } from './Tabs.tsx'
 
 function Section({ title, children, hint }: { title: string; children: ReactNode; hint?: ReactNode }) {
@@ -22,30 +23,6 @@ const THEMES: { value: ThemePreference; label: string; icon: ReactNode }[] = [
   { value: 'light', label: 'Hell', icon: <Sun size={16} aria-hidden="true" /> },
   { value: 'dark', label: 'Dunkel', icon: <Moon size={16} aria-hidden="true" /> },
 ]
-
-function NotificationButton() {
-  const supported = typeof window !== 'undefined' && 'Notification' in window
-  const [permission, setPermission] = useState(() => (supported ? Notification.permission : 'denied'))
-  if (!supported) return null
-  if (permission === 'granted') {
-    return (
-      <p className="flex items-center gap-2 text-sm text-win">
-        <Check size={16} aria-hidden="true" /> Benachrichtigungen sind erlaubt.
-      </p>
-    )
-  }
-  return (
-    <button
-      type="button"
-      disabled={permission === 'denied'}
-      onClick={async () => setPermission(await Notification.requestPermission())}
-      className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm font-semibold hover:bg-surface-3 disabled:opacity-50"
-    >
-      <Bell size={16} aria-hidden="true" />
-      {permission === 'denied' ? 'Im Browser blockiert' : 'System-Benachrichtigungen erlauben'}
-    </button>
-  )
-}
 
 function InstallHint() {
   const canInstall = useCanInstall()
@@ -165,10 +142,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
             </ul>
           </Section>
 
-          <Section
-            title="Tor-Alarm"
-            hint="Bei einem Tor erscheint eine Meldung und das Spiel blinkt kurz auf – solange die App offen ist."
-          >
+          <Section title="Tor-Alarm">
             <Tabs<GoalAlerts>
               variant="pill"
               label="Tor-Alarm"
@@ -180,8 +154,11 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 { value: 'off', label: 'Aus' },
               ]}
             />
+            <p className="text-xs text-ink-3">
+              Bei einem Tor blinkt das Spiel auf und es erscheint eine Meldung. Die Auswahl gilt auch für Push.
+            </p>
             <label className="flex items-center justify-between gap-3 pt-1 text-sm">
-              Ton abspielen
+              Ton abspielen (in der App)
               <input
                 type="checkbox"
                 checked={settings.sound}
@@ -189,7 +166,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 className="size-5 accent-[var(--accent)]"
               />
             </label>
-            <NotificationButton />
+            <PushSettings />
           </Section>
 
           <Section title="Als App installieren">

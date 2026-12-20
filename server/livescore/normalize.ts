@@ -306,6 +306,11 @@ function collectEvents(
   )
 }
 
+/** Goals, cards and VAR decisions in chronological order (no substitutions). */
+export function toEvents(incidents: LsIncidentsResponse | null): MatchEvent[] {
+  return collectEvents(incidents, null).map(({ event }) => event)
+}
+
 interface StatDefinition {
   key: string
   label: string

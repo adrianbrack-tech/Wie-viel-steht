@@ -2,7 +2,7 @@
   "name": "wie-viel-steht",
   "private": true,
   "version": "1.0.0",
-  "description": "Live-Resultate für Premier League, LaLiga, Bundesliga und Super League – als installierbare Web-App.",
+  "description": "Live-Resultate für Premier League, LaLiga, Bundesliga, Super League und Liga Portugal – als installierbare Web-App.",
   "type": "module",
   "engines": {
     "node": ">=22 <27"
@@ -19,10 +19,12 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
+    "@vercel/functions": "^4.0.5",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.5"
+    "react-router": "^8.5.5",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
@@ -32,6 +34,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
     "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "oxlint": "^1.98.0",
@@ -41,6 +44,12 @@
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
     "workbox-build": "^7.4.1",
+    "workbox-cacheable-response": "^7.4.1",
+    "workbox-core": "^7.4.1",
+    "workbox-expiration": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1",
     "workbox-window": "^7.4.1"
   }
 }

@@ -39,10 +39,15 @@ async function fetchJson<T>(path: string): Promise<T | null> {
 /** LiveScore expects the UTC offset in hours, fractions allowed (e.g. 5.5). */
 const formatOffset = (offsetMinutes: number) => String(Math.round((offsetMinutes / 60) * 100) / 100)
 
-export function fetchDay(date: string, offsetMinutes: number): Promise<LsStage[]> {
+/**
+ * `fresh` skips the stale fallback: the goal check must never compare against
+ * an outdated score (that would look like a goal ruled out).
+ */
+export function fetchDay(date: string, offsetMinutes: number, { fresh = false } = {}): Promise<LsStage[]> {
   const day = date.replaceAll('-', '')
   const offset = formatOffset(offsetMinutes)
-  return cached(`day:${day}:${offset}`, { ttlMs: 10_000 }, async () => {
+  const options = fresh ? { ttlMs: 5_000, staleMs: 0 } : { ttlMs: 10_000 }
+  return cached(`day:${day}:${offset}:${fresh ? 'fresh' : 'cdn'}`, options, async () => {
     const data = await fetchJson<LsStagesResponse>(`/date/soccer/${day}/${offset}?MD=1&locale=${LOCALE}`)
     return data?.Stages ?? []
   })
@@ -60,6 +65,13 @@ export interface MatchPayload {
   incidents: LsIncidentsResponse | null
   statistics: LsStatisticsResponse | null
   lineups: LsLineupsResponse | null
+}
+
+/** Goals and cards of a match, used to name the scorer in push notifications. */
+export function fetchIncidents(id: string): Promise<LsIncidentsResponse | null> {
+  return cached(`incidents:${id}`, { ttlMs: 5_000, staleMs: 0 }, () =>
+    fetchJson<LsIncidentsResponse>(`/incidents/soccer/${id}?locale=${LOCALE}`),
+  )
 }
 
 export function fetchMatch(id: string): Promise<MatchPayload> {

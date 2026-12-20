@@ -16,15 +16,19 @@ export default defineConfig({
     tailwindcss(),
     apiPlugin(),
     VitePWA({
+      // Own service worker (src/sw.ts) for Web Push; Workbox still handles the offline cache.
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'badge-96x96.png'],
       manifest: {
         id: '/',
         name: 'Wie viel steht? – Live-Resultate',
         short_name: 'Wie viel steht',
         description:
-          'Live-Resultate, Tabellen, Aufstellungen und Statistiken der Premier League, LaLiga, Bundesliga und Super League.',
+          'Live-Resultate, Tabellen, Aufstellungen und Statistiken der Premier League, LaLiga, Bundesliga, Super League und Liga Portugal.',
         lang: 'de-CH',
         start_url: '/',
         scope: '/',
@@ -43,32 +47,8 @@ export default defineConfig({
           { name: 'Tabellen', short_name: 'Tabellen', url: '/ligen', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
         ],
       },
-      workbox: {
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//],
-        cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'api',
-              networkTimeoutSeconds: 6,
-              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            urlPattern: ({ url }) => url.hostname === 'storage.livescore.com' || url.hostname === 'a.espncdn.com',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'logos',
-              expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
     }),
   ],

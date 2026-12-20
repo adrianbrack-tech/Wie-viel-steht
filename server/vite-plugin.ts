@@ -22,9 +22,23 @@ export function apiPlugin(): Plugin {
   }
 }
 
+async function readBody(req: IncomingMessage): Promise<Buffer | undefined> {
+  if (req.method === 'GET' || req.method === 'HEAD') return undefined
+  const chunks: Buffer[] = []
+  for await (const chunk of req) chunks.push(chunk as Buffer)
+  return Buffer.concat(chunks)
+}
+
 async function respond(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`)
-  const response = await handleApiRequest(new Request(url, { method: req.method }))
+  const headers = new Headers()
+  for (const [name, value] of Object.entries(req.headers)) {
+    if (typeof value === 'string') headers.set(name, value)
+  }
+  const body = await readBody(req)
+  const response = await handleApiRequest(
+    new Request(url, { method: req.method, headers, body: body ? new Uint8Array(body) : undefined }),
+  )
   res.statusCode = response.status
   response.headers.forEach((value, key) => res.setHeader(key, value))
   res.end(req.method === 'HEAD' ? undefined : await response.text())

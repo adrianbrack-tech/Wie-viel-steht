@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import { listenForInstallPrompt } from './lib/install.ts'
+import { startPushSync } from './lib/push.ts'
 import { router } from './router.tsx'
 import './index.css'
 
@@ -18,6 +19,7 @@ const queryClient = new QueryClient({
 })
 
 listenForInstallPrompt()
+startPushSync((path) => void router.navigate(path))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

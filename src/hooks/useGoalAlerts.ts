@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { Match } from '../../shared/types.ts'
 import { useFavoriteIds } from '../lib/favorites.ts'
 import { flashMatches } from '../lib/flash.ts'
+import { pushStore } from '../lib/push.ts'
 import { useSettings } from '../lib/settings.ts'
 import { pushGoalToast } from '../lib/toasts.ts'
 
@@ -53,11 +54,18 @@ export function useGoalAlerts(matches: Match[] | undefined): void {
 }
 
 function notify(match: Match, side: 'home' | 'away') {
-  if (document.visibilityState === 'visible') return
+  // With push enabled the server already sends this goal.
+  if (document.visibilityState === 'visible' || pushStore.get().enabled) return
   if (!('Notification' in window) || Notification.permission !== 'granted') return
   const team = side === 'home' ? match.home.name : match.away.name
   const body = `${match.home.name} ${match.homeScore}:${match.awayScore} ${match.away.name}`
-  const options: NotificationOptions = { body, tag: `goal-${match.id}`, icon: '/pwa-192x192.png' }
+  const options: NotificationOptions = {
+    body,
+    tag: `${match.id}-goal`,
+    icon: match[side].logo ?? '/pwa-192x192.png',
+    badge: '/badge-96x96.png',
+    data: { url: `/spiel/${match.id}` },
+  }
   void navigator.serviceWorker?.ready
     .then((registration) => registration.showNotification(`⚽ Tor für ${team}!`, options))
     .catch(() => new Notification(`⚽ Tor für ${team}!`, options))

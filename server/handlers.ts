@@ -1,15 +1,23 @@
-import { LEAGUES, getLeague, isLeagueId, type LeagueConfig } from '../shared/leagues.js'
+import { getLeague, isLeagueId } from '../shared/leagues.js'
 import type {
-  ApiError,
   LeagueResponse,
   Match,
   MatchResponse,
   MatchesResponse,
   StandingsTable,
 } from '../shared/types.js'
-import { UpstreamError, fetchDay, fetchMatch, fetchStage } from './livescore/client.js'
+import { fetchMatch, fetchStage } from './livescore/client.js'
+import { fail, guard, json, type CacheProfile } from './http.js'
 import { groupName, toMatch, toMatchDetail, toStandings } from './livescore/normalize.js'
 import type { LsStage } from './livescore/types.js'
+import { byKickoff, leagueForStage, loadDayMatches } from './matches.js'
+import {
+  handlePushCheck,
+  handlePushConfig,
+  handlePushSubscribe,
+  handlePushTest,
+  handlePushUnsubscribe,
+} from './push/handlers.js'
 import {
   DEFAULT_TIME_ZONE,
   dateInTimeZone,
@@ -18,56 +26,6 @@ import {
   isValidTimeZone,
   offsetMinutes,
 } from './time.js'
-
-/** How long CDNs may serve a response before asking us again. */
-type CacheProfile = 'live' | 'short' | 'long' | 'none'
-
-const CDN_CACHE: Record<CacheProfile, string> = {
-  live: 'public, max-age=10, stale-while-revalidate=30',
-  short: 'public, max-age=60, stale-while-revalidate=120',
-  long: 'public, max-age=600, stale-while-revalidate=3600',
-  none: 'no-store',
-}
-
-function json(body: unknown, status = 200, cache: CacheProfile = 'none'): Response {
-  const headers = new Headers({
-    'content-type': 'application/json; charset=utf-8',
-    'cache-control': cache === 'none' ? 'no-store' : 'public, max-age=0, must-revalidate',
-    'x-content-type-options': 'nosniff',
-  })
-  if (cache !== 'none') {
-    headers.set('cdn-cache-control', CDN_CACHE[cache])
-    headers.set('vercel-cdn-cache-control', CDN_CACHE[cache])
-  }
-  return new Response(JSON.stringify(body), { status, headers })
-}
-
-const fail = (status: number, error: string) => json({ error } satisfies ApiError, status)
-
-async function guard(handler: () => Promise<Response>): Promise<Response> {
-  try {
-    return await handler()
-  } catch (error) {
-    console.error('[api]', error)
-    if (error instanceof UpstreamError || (error instanceof Error && error.name === 'TimeoutError')) {
-      return fail(502, 'Die Datenquelle ist gerade nicht erreichbar. Bitte gleich nochmals versuchen.')
-    }
-    return fail(500, 'Unerwarteter Fehler.')
-  }
-}
-
-const leagueOrder = new Map(LEAGUES.map((league, index) => [league.id, index]))
-
-function leagueForStage(stage: Pick<LsStage, 'Ccd' | 'Scd'>): LeagueConfig | undefined {
-  return LEAGUES.find(
-    (league) => league.provider.country === stage.Ccd && league.provider.stages.includes(stage.Scd),
-  )
-}
-
-const byKickoff = (a: Match, b: Match) =>
-  a.kickoff.localeCompare(b.kickoff) ||
-  (leagueOrder.get(a.leagueId) ?? 0) - (leagueOrder.get(b.leagueId) ?? 0) ||
-  a.home.name.localeCompare(b.home.name)
 
 // ---------------------------------------------------------------------------
 // GET /api/matches?date=YYYY-MM-DD&tz=Europe/Zurich
@@ -81,15 +39,7 @@ export function handleMatches(url: URL): Promise<Response> {
     const date = url.searchParams.get('date') ?? today
     if (!isValidDate(date)) return fail(400, 'Ungültiges Datum.')
 
-    const offset = offsetMinutes(timeZone, date)
-    const stages = await fetchDay(date, offset)
-    const matches: Match[] = []
-    for (const stage of stages) {
-      const league = leagueForStage(stage)
-      if (!league) continue
-      for (const event of stage.Events ?? []) matches.push(toMatch(event, league.id, offset))
-    }
-    matches.sort(byKickoff)
+    const matches = await loadDayMatches(date, offsetMinutes(timeZone, date))
 
     const distance = daysBetween(today, date)
     const cache: CacheProfile =
@@ -200,16 +150,26 @@ export function handleLeague(url: URL): Promise<Response> {
 // Router (used by the Vite dev/preview server and any fetch-style runtime)
 // ---------------------------------------------------------------------------
 
-const ROUTES: Record<string, (url: URL) => Promise<Response>> = {
-  '/api/matches': handleMatches,
-  '/api/match': handleMatch,
-  '/api/league': handleLeague,
+type Method = 'GET' | 'POST' | 'DELETE'
+type Handler = (request: Request) => Promise<Response>
+
+const withUrl = (handler: (url: URL) => Promise<Response>): Handler => (request) => handler(new URL(request.url))
+
+const ROUTES: Record<string, Partial<Record<Method, Handler>>> = {
+  '/api/matches': { GET: withUrl(handleMatches) },
+  '/api/match': { GET: withUrl(handleMatch) },
+  '/api/league': { GET: withUrl(handleLeague) },
+  '/api/push': { GET: handlePushConfig, POST: handlePushSubscribe, DELETE: handlePushUnsubscribe },
+  '/api/push/test': { POST: handlePushTest },
+  '/api/push/check': { GET: handlePushCheck, POST: handlePushCheck },
 }
 
 export async function handleApiRequest(request: Request): Promise<Response> {
-  if (request.method !== 'GET' && request.method !== 'HEAD') return fail(405, 'Methode nicht erlaubt.')
   const url = new URL(request.url)
-  const handler = ROUTES[url.pathname.replace(/\/+$/, '')]
-  if (!handler) return fail(404, 'Unbekannter Endpunkt.')
-  return handler(url)
+  const route = ROUTES[url.pathname.replace(/\/+$/, '')]
+  if (!route) return fail(404, 'Unbekannter Endpunkt.')
+  const method = (request.method === 'HEAD' ? 'GET' : request.method) as Method
+  const handler = route[method]
+  if (!handler) return fail(405, 'Methode nicht erlaubt.')
+  return handler(request)
 }

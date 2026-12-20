@@ -9,6 +9,7 @@ export type LeagueId =
   | 'laliga'
   | 'bundesliga'
   | 'super-league'
+  | 'liga-portugal'
   | 'serie-a'
   | 'ligue-1'
 
